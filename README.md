@@ -8,9 +8,23 @@ An internal company management web application built with **ASP.NET Core MVC** u
 
 ```
 src/
-  CompanyManagement.Data       Data tier: EF Core DbContext, entities, generic repository, seeder
-  CompanyManagement.Business   Business tier: services, DTOs/validation, business rules, JWT token service
-  CompanyManagement.Web        Presentation tier: MVC controllers + views, REST API, Identity, DI wiring
+  CompanyManagement.Data
+    Entities/              one file per entity (AppUser, Department, Employee, LeaveRequest)
+      Enums/               LeaveType, LeaveStatus (one file each)
+    Repositories/          IRepository and Repository, separate files
+    AppDbContext.cs, DbSeeder.cs, Roles.cs
+  CompanyManagement.Business
+    Models/Dtos/           EmployeeDto, DepartmentDto, LeaveRequestDto, DashboardDto
+    Models/Options/        JwtOptions
+    Models/Common/         ServiceResult
+    Services/Interfaces/   IDepartmentService, IEmployeeService, ILeaveService, IDashboardService, ITokenService
+    Services/Implementations/  one class per service
+  CompanyManagement.Web
+    Controllers/           one controller per file (MVC)
+    Controllers/Api/       AuthApiController, EmployeesApiController, DepartmentsApiController, TokenRequest
+    ViewModels/            LoginVm, RegisterVm, UserRowVm
+    Extensions/            service registration split into Database, Authentication and Business services
+    Program.cs             only wires the extensions together
 ```
 
 The web layer only talks to services. Services talk to repositories. Nothing in the UI touches the DbContext.

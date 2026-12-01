@@ -4,14 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CompanyManagement.Data;
 
-public static class Roles
-{
-    public const string Admin = "Admin";
-    public const string Manager = "Manager";
-    public const string Employee = "Employee";
-    public static readonly string[] All = { Admin, Manager, Employee };
-}
-
 public static class DbSeeder
 {
     public static async Task SeedAsync(AppDbContext db, UserManager<AppUser> users, RoleManager<IdentityRole> roles)
