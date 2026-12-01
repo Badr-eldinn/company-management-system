@@ -1,0 +1,21 @@
+@model List<UserRowVm>
+@{ ViewData["Title"] = "Users & Roles"; }
+<div class="page-head"><h1>Users &amp; Roles</h1></div>
+<section class="card">
+<table class="table">
+    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr></thead>
+    @foreach (var u in Model)
+    {
+        <tr>
+            <td><strong>@u.FullName</strong></td><td class="muted">@u.Email</td><td><span class="pill role-@u.Role.ToLower()">@u.Role</span></td>
+            <td><div class="actions">
+                <form asp-action="SetRole" method="post" class="inline">
+                    <input type="hidden" name="id" value="@u.Id" />
+                    <select name="role">@foreach (var r in Roles.All) { <option value="@r" selected="@(r == u.Role)">@r</option> }</select>
+                    <button class="btn btn-small btn-ghost">Change</button>
+                </form>
+            </div></td>
+        </tr>
+    }
+</table>
+</section>

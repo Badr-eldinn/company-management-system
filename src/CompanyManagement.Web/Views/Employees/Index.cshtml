@@ -1,0 +1,29 @@
+@model List<EmployeeDto>
+@{ ViewData["Title"] = "Employees"; var canEdit = User.IsInRole(Roles.Admin) || User.IsInRole(Roles.Manager); }
+<div class="page-head"><h1>Employees</h1>@if (canEdit) { <a class="btn" asp-action="Create">+ Add employee</a> }</div>
+<form class="filters" method="get">
+    <input name="search" value="@ViewBag.Search" placeholder="Search name, email or title" />
+    <select name="departmentId" asp-items="@((SelectList)ViewBag.Departments)"><option value="">All departments</option></select>
+    <button class="btn btn-ghost" type="submit">Filter</button>
+</form>
+<section class="card">
+<table class="table">
+    <thead><tr><th>Name</th><th>Job title</th><th>Department</th><th>Hired</th><th>Status</th><th></th></tr></thead>
+    @foreach (var e in Model)
+    {
+        <tr>
+            <td><a asp-action="Details" asp-route-id="@e.Id"><strong>@e.FullName</strong></a><br /><span class="muted">@e.Email</span></td>
+            <td>@e.JobTitle</td><td>@e.DepartmentName</td><td class="muted">@e.HireDate.ToString("dd MMM yyyy")</td>
+            <td><span class="pill @(e.IsActive ? "approved" : "cancelled")">@(e.IsActive ? "Active" : "Inactive")</span></td>
+            <td><div class="actions">
+                @if (canEdit) { <a class="btn btn-small btn-ghost" asp-action="Edit" asp-route-id="@e.Id">Edit</a> }
+                @if (User.IsInRole(Roles.Admin))
+                {
+                    <form asp-action="Delete" asp-route-id="@e.Id" method="post" onsubmit="return confirm('Delete this employee?')"><button class="btn btn-small btn-danger">Delete</button></form>
+                }
+            </div></td>
+        </tr>
+    }
+    @if (!Model.Any()) { <tr><td colspan="6" class="muted center">No employees found.</td></tr> }
+</table>
+</section>

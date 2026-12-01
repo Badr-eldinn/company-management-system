@@ -1,0 +1,20 @@
+@model EmployeeDto
+@{ ViewData["Title"] = Model.Id == 0 ? "Add employee" : "Edit employee"; }
+<div class="page-head"><h1>@ViewData["Title"]</h1></div>
+<section class="card form-card">
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="alert err"></div>
+    <input type="hidden" asp-for="Id" />
+    <div class="two">
+        <div><label asp-for="FullName"></label><input asp-for="FullName" /><span asp-validation-for="FullName" class="field-err"></span></div>
+        <div><label asp-for="Email"></label><input asp-for="Email" /><span asp-validation-for="Email" class="field-err"></span></div>
+        <div><label asp-for="Phone"></label><input asp-for="Phone" /></div>
+        <div><label asp-for="JobTitle"></label><input asp-for="JobTitle" /><span asp-validation-for="JobTitle" class="field-err"></span></div>
+        <div><label asp-for="DepartmentId"></label><select asp-for="DepartmentId" asp-items="@((SelectList)ViewBag.Departments)"><option value="">Select...</option></select><span asp-validation-for="DepartmentId" class="field-err"></span></div>
+        <div><label asp-for="Salary"></label><input asp-for="Salary" type="number" step="0.01" /></div>
+        <div><label asp-for="HireDate"></label><input asp-for="HireDate" type="date" value="@Model.HireDate.ToString("yyyy-MM-dd")" /></div>
+        <div><label class="check top"><input asp-for="IsActive" type="checkbox" /> Active</label></div>
+    </div>
+    <div class="row-end"><a class="btn btn-ghost" asp-action="Index">Cancel</a><button class="btn" type="submit">Save</button></div>
+</form>
+</section>

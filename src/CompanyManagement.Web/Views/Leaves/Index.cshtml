@@ -1,0 +1,36 @@
+@model List<LeaveRequestDto>
+@{ ViewData["Title"] = "Leave requests"; bool canReview = ViewBag.CanReview; LeaveStatus? cur = ViewBag.Status; }
+<div class="page-head"><h1>Leave requests</h1><a class="btn" asp-action="Create">+ New request</a></div>
+<div class="tabs">
+    <a class="@(cur == null ? "active" : "")" asp-action="Index">All</a>
+    @foreach (var s in Enum.GetValues<LeaveStatus>())
+    {
+        <a class="@(cur == s ? "active" : "")" asp-action="Index" asp-route-status="@s">@s</a>
+    }
+</div>
+<section class="card">
+<table class="table">
+    <thead><tr><th>Employee</th><th>Type</th><th>Dates</th><th>Days</th><th>Reason</th><th>Status</th><th></th></tr></thead>
+    @foreach (var l in Model)
+    {
+        <tr>
+            <td><strong>@l.EmployeeName</strong></td><td>@l.Type</td>
+            <td>@l.StartDate.ToString("dd MMM") - @l.EndDate.ToString("dd MMM yyyy")</td><td>@l.Days</td>
+            <td class="muted">@l.Reason@if (!string.IsNullOrEmpty(l.ReviewNote)) { <br /><em>Note: @l.ReviewNote</em> }</td>
+            <td><span class="pill @l.Status.ToString().ToLower()">@l.Status</span>@if (l.ReviewedBy != null) { <br /><span class="muted">by @l.ReviewedBy</span> }</td>
+            <td><div class="actions">
+                @if (l.Status == LeaveStatus.Pending)
+                {
+                    @if (canReview)
+                    {
+                        <form asp-action="Review" method="post"><input type="hidden" name="id" value="@l.Id" /><input type="hidden" name="approve" value="true" /><button class="btn btn-small">Approve</button></form>
+                        <form asp-action="Review" method="post"><input type="hidden" name="id" value="@l.Id" /><input type="hidden" name="approve" value="false" /><button class="btn btn-small btn-danger">Reject</button></form>
+                    }
+                    <form asp-action="Cancel" asp-route-id="@l.Id" method="post"><button class="btn btn-small btn-ghost">Cancel</button></form>
+                }
+            </div></td>
+        </tr>
+    }
+    @if (!Model.Any()) { <tr><td colspan="7" class="muted center">No requests.</td></tr> }
+</table>
+</section>

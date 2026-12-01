@@ -1,0 +1,12 @@
+@model EmployeeDto
+@{ ViewData["Title"] = Model.FullName; var canSee = User.IsInRole(Roles.Admin) || User.IsInRole(Roles.Manager); }
+<div class="page-head"><h1>@Model.FullName</h1><a class="btn btn-ghost" asp-action="Index">Back</a></div>
+<section class="card details">
+    <div><span>Email</span>@Model.Email</div>
+    <div><span>Phone</span>@(Model.Phone ?? "-")</div>
+    <div><span>Job title</span>@Model.JobTitle</div>
+    <div><span>Department</span>@Model.DepartmentName</div>
+    <div><span>Hire date</span>@Model.HireDate.ToString("dd MMM yyyy")</div>
+    <div><span>Status</span>@(Model.IsActive ? "Active" : "Inactive")</div>
+    @if (canSee) { <div><span>Salary</span>@Model.Salary.ToString("N0") EGP</div> }
+</section>

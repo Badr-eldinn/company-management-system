@@ -1,0 +1,38 @@
+@model DashboardDto
+@{ ViewData["Title"] = "Dashboard"; var max = Math.Max(1, Model.ByDepartment.Any() ? Model.ByDepartment.Max(x => x.Count) : 1); }
+<div class="page-head"><h1>Dashboard</h1><span class="muted">@DateTime.Today.ToString("dddd, d MMMM yyyy")</span></div>
+<div class="cards">
+    <div class="card stat"><span>Active employees</span><strong>@Model.Employees</strong></div>
+    <div class="card stat"><span>Departments</span><strong>@Model.Departments</strong></div>
+    <div class="card stat"><span>Pending leave requests</span><strong>@Model.PendingLeaves</strong></div>
+    <div class="card stat"><span>On leave today</span><strong>@Model.OnLeaveToday</strong></div>
+    <div class="card stat"><span>Monthly payroll</span><strong>@Model.MonthlyPayroll.ToString("N0") <small>EGP</small></strong></div>
+</div>
+<div class="grid2">
+    <section class="card">
+        <h2>Headcount by department</h2>
+        @foreach (var d in Model.ByDepartment)
+        {
+            <div class="bar-row"><span>@d.Name</span><div class="bar"><i style="width:@(d.Count * 100 / max)%"></i></div><b>@d.Count</b></div>
+        }
+    </section>
+    <section class="card">
+        <h2>Newest hires</h2>
+        <table class="table compact">
+            @foreach (var e in Model.NewestHires)
+            {
+                <tr><td><a asp-controller="Employees" asp-action="Details" asp-route-id="@e.Id">@e.FullName</a><br /><span class="muted">@e.JobTitle</span></td><td>@e.DepartmentName</td><td class="muted">@e.HireDate.ToString("dd MMM yyyy")</td></tr>
+            }
+        </table>
+    </section>
+</div>
+<section class="card">
+    <h2>Recent leave requests</h2>
+    <table class="table">
+        <thead><tr><th>Employee</th><th>Type</th><th>Dates</th><th>Days</th><th>Status</th></tr></thead>
+        @foreach (var l in Model.RecentLeaves)
+        {
+            <tr><td>@l.EmployeeName</td><td>@l.Type</td><td>@l.StartDate.ToString("dd MMM") - @l.EndDate.ToString("dd MMM yyyy")</td><td>@l.Days</td><td><span class="pill @l.Status.ToString().ToLower()">@l.Status</span></td></tr>
+        }
+    </table>
+</section>

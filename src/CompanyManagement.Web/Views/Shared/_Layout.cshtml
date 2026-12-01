@@ -1,0 +1,45 @@
+@{
+    var ctl = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Active(string c) => ctl == c ? "active" : "";
+    var authed = User.Identity?.IsAuthenticated == true;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Company Management</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="@(authed ? "" : "auth-body")">
+@if (authed)
+{
+    <aside class="sidebar">
+        <div class="brand"><span class="logo">C</span> Company<br /><small>Management System</small></div>
+        <nav>
+            <a class="@Active("Home")" asp-controller="Home" asp-action="Index">Dashboard</a>
+            <a class="@Active("Employees")" asp-controller="Employees" asp-action="Index">Employees</a>
+            <a class="@Active("Departments")" asp-controller="Departments" asp-action="Index">Departments</a>
+            <a class="@Active("Leaves")" asp-controller="Leaves" asp-action="Index">Leave Requests</a>
+            @if (User.IsInRole(Roles.Admin))
+            {
+                <a class="@Active("Users")" asp-controller="Users" asp-action="Index">Users &amp; Roles</a>
+            }
+        </nav>
+        <form class="userbox" asp-controller="Account" asp-action="Logout" method="post">
+            <div class="who">@User.Identity!.Name<br /><span class="role">@(User.IsInRole(Roles.Admin) ? "Admin" : User.IsInRole(Roles.Manager) ? "Manager" : "Employee")</span></div>
+            <button class="btn btn-ghost" type="submit">Sign out</button>
+        </form>
+    </aside>
+    <main class="content">
+        @if (TempData["Success"] != null) { <div class="alert ok">@TempData["Success"]</div> }
+        @if (TempData["Error"] != null) { <div class="alert err">@TempData["Error"]</div> }
+        @RenderBody()
+    </main>
+}
+else
+{
+    @RenderBody()
+}
+</body>
+</html>
