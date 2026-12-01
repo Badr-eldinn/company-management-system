@@ -7,7 +7,7 @@
     @if (reviewer)
     {
         <label asp-for="EmployeeId">Employee</label>
-        <select asp-for="EmployeeId" asp-items="@((SelectList)ViewBag.Employees)"><option value="">Select...</option></select>
+        <select asp-for="EmployeeId" asp-items="@((SelectList)ViewBag.Employees)"><option value="0">Select...</option></select>
         <span asp-validation-for="EmployeeId" class="field-err"></span>
     }
     else { <input type="hidden" asp-for="EmployeeId" /> }
