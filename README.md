@@ -2,7 +2,7 @@
 
 An internal company management web application built with **ASP.NET Core MVC** using a **Three-Tier Architecture**. It manages employees, departments and organizational workflows (leave requests with an approval flow), with cookie login through **ASP.NET Core Identity** and **JWT** protected REST endpoints.
 
-**Stack:** C#, ASP.NET Core MVC (.NET 9), EF Core, SQL Server (or SQLite), Identity, JWT
+**Stack:** C#, ASP.NET Core MVC (.NET 9), EF Core, SQL Server, Identity, JWT
 
 ## Architecture
 
@@ -48,10 +48,6 @@ Demo accounts:
 | Admin | admin@company.com | Admin@123 |
 | Manager | manager@company.com | Manager@123 |
 | Employee | employee@company.com | Employee@123 |
-
-### Use SQLite instead (zero setup)
-
-In `src/CompanyManagement.Web/appsettings.json` set `"Database": { "Provider": "Sqlite" }`. The app then uses a local `companymanagement.db` file, no server needed.
 
 ### JWT API example
 

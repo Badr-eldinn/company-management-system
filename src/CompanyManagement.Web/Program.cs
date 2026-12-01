@@ -12,15 +12,9 @@ using Microsoft.IdentityModel.Tokens;
 var builder = WebApplication.CreateBuilder(args);
 var cfg = builder.Configuration;
 
-// Data tier: EF Core. SQL Server by default; set Database:Provider to "Sqlite" for a zero-setup local file database.
-var provider = cfg["Database:Provider"] ?? "SqlServer";
+// Data tier: EF Core on SQL Server.
 builder.Services.AddDbContext<AppDbContext>(o =>
-{
-    if (provider.Equals("SqlServer", StringComparison.OrdinalIgnoreCase))
-        o.UseSqlServer(cfg["Database:ConnectionStrings:SqlServer"]);
-    else
-        o.UseSqlite(cfg["Database:ConnectionStrings:Sqlite"]);
-});
+    o.UseSqlServer(cfg["Database:ConnectionStrings:SqlServer"]));
 
 builder.Services.AddIdentity<AppUser, IdentityRole>(o =>
 {
