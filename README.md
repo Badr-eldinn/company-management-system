@@ -37,7 +37,9 @@ Requires the [.NET 9 SDK](https://dotnet.microsoft.com/download).
 dotnet run --project src/CompanyManagement.Web
 ```
 
-Open the URL printed in the console. The database is created and seeded on first run (SQLite file by default, no setup).
+Open the URL printed in the console. The database is created and seeded on first run.
+
+By default the app uses **SQL Server** (the `SqlServer` connection string in `src/CompanyManagement.Web/appsettings.json`, pointing at SQL Server LocalDB which ships with Visual Studio). Edit that connection string to point at your own SQL Server instance.
 
 Demo accounts:
 
@@ -47,9 +49,9 @@ Demo accounts:
 | Manager | manager@company.com | Manager@123 |
 | Employee | employee@company.com | Employee@123 |
 
-### Use SQL Server instead
+### Use SQLite instead (zero setup)
 
-In `src/CompanyManagement.Web/appsettings.json` set `"Database": { "Provider": "SqlServer" }` and edit the `SqlServer` connection string.
+In `src/CompanyManagement.Web/appsettings.json` set `"Database": { "Provider": "Sqlite" }`. The app then uses a local `companymanagement.db` file, no server needed.
 
 ### JWT API example
 
